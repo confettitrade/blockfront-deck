@@ -5,58 +5,63 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>USDC Outflows by Blockfront</title>
 <style>
-  :root { --bg:#07090d; --card:#10151d; --line:#1e2733; --ink:#f4f7fb; --mute:#93a1b3; --mint:#50e3b5; --gold:#ffc94d; }
+  :root { --bg:#07090d; --card:#10151d; --line:#1e2733; --ink:#f4f7fb; --soft:#c9d3df; --mute:#93a1b3; --mint:#50e3b5; --gold:#ffc94d; }
   * { box-sizing:border-box; margin:0; padding:0; min-width:0; }
   html, body { overflow-x:hidden; }
   body { background:var(--bg); color:var(--ink); font:16px/1.45 -apple-system, "Segoe UI", Inter, Roboto, sans-serif; }
-  .page { max-width:980px; margin:0 auto; padding:40px 28px 36px; }
+  .page { max-width:1000px; margin:0 auto; padding:40px 28px 40px; }
   .tag { display:inline-block; font-size:12px; letter-spacing:.14em; text-transform:uppercase; color:var(--mint); border:1px solid #1f5c4b; border-radius:99px; padding:5px 12px; }
-  h1 { font-size:clamp(34px,6vw,58px); line-height:1.02; letter-spacing:-.02em; margin:18px 0 14px; font-weight:800; }
-  h1 em { font-style:normal; color:var(--mint); }
-  .lede { font-size:clamp(17px,2.2vw,20px); color:#c9d3df; max-width:720px; }
-  .lede b { color:var(--ink); }
-  .stats { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:12px; margin:30px 0 26px; }
-  .stat { background:var(--card); border:1px solid var(--line); border-radius:14px; padding:16px 16px 14px; }
-  .stat .n { font-size:clamp(24px,3.6vw,34px); font-weight:800; letter-spacing:-.02em; }
-  .stat .l { color:var(--mute); font-size:13px; margin-top:4px; }
-  .stat.hot .n { color:var(--gold); }
-  .row { display:grid; grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr); gap:16px; }
-  .box { background:var(--card); border:1px solid var(--line); border-radius:16px; padding:20px; }
+  h1 { font-size:clamp(36px,6.4vw,62px); line-height:1.02; letter-spacing:-.02em; margin:18px 0 16px; font-weight:800; }
+  h1 em, .mint { font-style:normal; color:var(--mint); }
+  .gold { color:var(--gold); }
+  .lede { font-size:clamp(18px,2.4vw,22px); line-height:1.4; font-weight:600; }
+  .lede span { display:block; }
+  .lede .dim { color:var(--soft); font-weight:400; }
+  section { margin-top:34px; }
   h2 { font-size:13px; letter-spacing:.14em; text-transform:uppercase; color:var(--mute); margin-bottom:12px; font-weight:700; }
-  ul.who { list-style:none; display:grid; gap:9px; }
-  ul.who li { display:flex; gap:10px; align-items:baseline; }
-  ul.who li span.k { color:var(--mint); font-weight:700; min-width:22px; }
-  ul.who li b { color:var(--ink); }
-  ul.who li i { color:var(--mute); font-style:normal; }
+  .h { font-size:clamp(22px,3vw,28px); font-weight:800; line-height:1.15; margin-bottom:14px; letter-spacing:-.01em; }
+  .card { background:var(--card); border:1px solid var(--line); border-radius:14px; padding:16px; }
+  .grid4 { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:12px; }
+  .grid3 { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:12px; }
+  .grid2 { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:16px; }
+  .big { font-size:clamp(26px,3.8vw,38px); font-weight:800; letter-spacing:-.02em; line-height:1.05; }
+  .lbl { color:var(--mute); font-size:13px; margin-top:6px; }
+  .scene .who { font-size:12px; letter-spacing:.12em; text-transform:uppercase; color:var(--mint); font-weight:700; }
+  .scene .hit { font-size:19px; font-weight:800; line-height:1.2; margin:6px 0 8px; }
+  .scene p { color:var(--soft); font-size:14px; }
+  .scene p b { color:var(--ink); }
   table { width:100%; border-collapse:collapse; font-size:15px; }
-  td { padding:7px 0; border-bottom:1px solid var(--line); }
-  td.p { text-align:right; font-weight:700; white-space:nowrap; }
+  td { padding:8px 0; border-bottom:1px solid var(--line); vertical-align:top; }
+  td small { display:block; color:var(--mute); font-size:13px; }
+  td.p { text-align:right; font-weight:800; white-space:nowrap; padding-left:10px; }
   tr:last-child td { border-bottom:0; }
-  .money { margin-top:16px; display:grid; grid-template-columns:repeat(3,1fr); gap:8px; text-align:center; }
-  .money > div { border:1px solid var(--line); border-radius:12px; padding:10px 6px; min-width:0; }
-  .money .v { font-size:22px; font-weight:800; }
+  .money { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:10px; text-align:center; margin-top:14px; }
+  .money > div { border:1px solid var(--line); border-radius:12px; padding:12px 6px; }
+  .money .v { font-size:clamp(22px,3vw,30px); font-weight:800; }
   .money .s { color:var(--mute); font-size:12px; }
-  .money .big { border-color:#6b5a22; background:#17140a; }
-  .money .big .v { color:var(--gold); }
-  .proof { margin-top:16px; display:grid; grid-template-columns:repeat(3,1fr); gap:12px; }
-  .proof > div { border-left:3px solid var(--mint); padding:4px 0 4px 12px; color:#c9d3df; font-size:14px; }
-  .proof b { color:var(--ink); display:block; font-size:16px; }
-  .how { margin-top:16px; display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:16px; }
-  ol.steps { list-style:none; counter-reset:s; display:grid; gap:11px; }
-  ol.steps li { counter-increment:s; display:grid; grid-template-columns:28px 1fr; gap:10px; color:#c9d3df; font-size:14px; }
+  .money .top { border-color:#6b5a22; background:#17140a; }
+  .money .top .v { color:var(--gold); }
+  .keep { margin-top:10px; color:var(--soft); font-size:14px; text-align:center; }
+  .rev { display:flex; flex-direction:column; justify-content:center; }
+  .rev .keep { font-size:16px; margin-top:16px; }
+  ol.steps { list-style:none; counter-reset:s; display:grid; gap:12px; }
+  ol.steps li { counter-increment:s; display:grid; grid-template-columns:28px minmax(0,1fr); gap:10px; }
   ol.steps li::before { content:counter(s); width:24px; height:24px; border-radius:50%; background:#0f2a22; color:var(--mint); font-weight:800; font-size:13px; display:flex; align-items:center; justify-content:center; }
-  ol.steps b { color:var(--ink); display:block; font-size:15px; }
-  ol.steps code { font-family:ui-monospace, Consolas, monospace; font-size:12px; color:var(--mint); word-break:break-all; }
-  .foot { margin-top:26px; display:flex; justify-content:space-between; align-items:center; gap:16px; flex-wrap:wrap; }
-  .foot .cta { font-size:clamp(20px,2.6vw,26px); font-weight:800; }
-  .foot .cta em { font-style:normal; color:var(--mint); }
+  ol.steps b { display:block; font-size:16px; }
+  ol.steps span { color:var(--soft); font-size:14px; }
+  ol.steps code { display:block; font-family:ui-monospace, Consolas, monospace; font-size:12px; color:var(--mint); word-break:break-all; margin-top:2px; }
+  .proof { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:12px; }
+  .proof > div { border-left:3px solid var(--mint); padding:2px 0 2px 12px; }
+  .proof .big { font-size:clamp(24px,3.2vw,32px); }
+  .proof p { color:var(--soft); font-size:14px; margin-top:4px; }
+  .foot { margin-top:36px; display:flex; justify-content:space-between; align-items:center; gap:16px; flex-wrap:wrap; }
+  .foot .cta { font-size:clamp(22px,2.8vw,28px); font-weight:800; }
   .foot .url { color:var(--mute); font-size:14px; }
   @media (max-width:760px) {
-    .page { padding:28px 18px; }
-    .stats { grid-template-columns:repeat(2,minmax(0,1fr)); }
-    .money .v { font-size:18px; }
-    td { font-size:14px; }
-    .row, .proof, .how { grid-template-columns:1fr; }
+    .page { padding:28px 18px 32px; }
+    .grid4 { grid-template-columns:repeat(2,minmax(0,1fr)); }
+    .grid3, .grid2, .proof { grid-template-columns:1fr; }
+    .money .v { font-size:22px; }
   }
 </style>
 </head>
@@ -64,75 +69,92 @@
 <div class="page">
   <span class="tag">Blockfront data store &middot; USDC Outflows</span>
   <h1>Don't follow the hype.<br><em>Follow the money out.</em></h1>
-  <p class="lede">Every dollar of USDC that leaves Hyperliquid, live, to the cent, with where it went. Most of it moves in HyperCore transactions that <b>no public node or RPC shows</b>. We read them from the chain's own block records. <b>Nobody else sells this.</b></p>
+  <p class="lede">
+    <span>Every USDC leaving Hyperliquid. Live. To the cent.</span>
+    <span class="dim">77% of it moves where no public RPC can see. We see all of it.</span>
+    <span class="mint">Nobody else sells this.</span>
+  </p>
 
-  <div class="stats">
-    <div class="stat hot"><div class="n">$3.3B</div><div class="l">left Hyperliquid in 16 days</div></div>
-    <div class="stat"><div class="n">$200M+</div><div class="l">out, every single day</div></div>
-    <div class="stat"><div class="n">192,000</div><div class="l">transfers, each one a row</div></div>
-    <div class="stat"><div class="n">$14.2M</div><div class="l">the biggest single exit</div></div>
-  </div>
-
-  <div class="row">
-    <div class="box">
-      <h2>Who pays for this</h2>
-      <ul class="who">
-        <li><span class="k">01</span><span><b>Trading firms &amp; quant funds</b> <i>&middot; big exits move markets before the chart does</i></span></li>
-        <li><span class="k">02</span><span><b>Analytics &amp; dashboards</b> <i>&middot; Hyperliquid is the gap in every flows chart</i></span></li>
-        <li><span class="k">03</span><span><b>Compliance &amp; forensics</b> <i>&middot; every withdrawal traced, wallet to chain</i></span></li>
-        <li><span class="k">04</span><span><b>Bridges, Circle &amp; receiving chains</b> <i>&middot; $1.49B sent on through CCTP in 16 days</i></span></li>
-        <li><span class="k">05</span><span><b>Funds &amp; market makers on Hyperliquid</b> <i>&middot; is capital arriving or leaving, today</i></span></li>
-        <li><span class="k">06</span><span><b>Researchers &amp; press</b> <i>&middot; "where did the money go" after every big day</i></span></li>
-      </ul>
+  <section>
+    <div class="grid4">
+      <div class="card"><div class="big gold">$3.3B</div><div class="lbl">left Hyperliquid in 16 days</div></div>
+      <div class="card"><div class="big">$200M+</div><div class="lbl">every single day</div></div>
+      <div class="card"><div class="big">26</div><div class="lbl">chains it flowed out to</div></div>
+      <div class="card"><div class="big">$14.2M</div><div class="lbl">the biggest single exit</div></div>
     </div>
-    <div class="box">
-      <h2>What it sells for</h2>
-      <table>
-        <tr><td>Preview <span style="color:var(--mute)">&middot; daily totals, 7 days late</span></td><td class="p">Free</td></tr>
-        <tr><td>Dashboard <span style="color:var(--mute)">&middot; live daily totals by chain</span></td><td class="p">$299/mo</td></tr>
-        <tr><td>Pro <span style="color:var(--mute)">&middot; every transfer, live</span></td><td class="p">$1,499/mo</td></tr>
-        <tr><td>Desk <span style="color:var(--mute)">&middot; + instant big-exit alerts</span></td><td class="p">$4,999/mo</td></tr>
-        <tr><td>Enterprise <span style="color:var(--mute)">&middot; resell &amp; build on it</span></td><td class="p">$15,000+/mo</td></tr>
-      </table>
-      <div class="money">
-        <div><div class="v">$168K</div><div class="s">a year, 15 customers</div></div>
-        <div><div class="v">$725K</div><div class="s">a year, 42 customers</div></div>
-        <div class="big"><div class="v">$2.07M</div><div class="s">a year, 104 customers</div></div>
+  </section>
+
+  <section>
+    <h2>What customers do with it</h2>
+    <div class="grid3">
+      <div class="card scene"><div class="who">Trading desk</div><div class="hit">Sees the exit before the chart does</div><p>An eight-figure withdrawal heads for Arbitrum. <b>The alert lands seconds after the block</b>: size, wallet, chain. The desk is already positioned.</p></div>
+      <div class="card scene"><div class="who">Analyst</div><div class="hit">Puts Hyperliquid's net flow on the board</div><p>One query each morning: in, out, net. <b>$2.45B in, $2.54B out</b> in our first 16 days. The chart every flows dashboard is missing.</p></div>
+      <div class="card scene"><div class="who">Fund</div><div class="hit">Tracks the biggest movers</div><p>Who pulled the most this week, and where did it go? <b>Top twenty withdrawers, ranked</b>, each with its chain. Smart money, one query.</p></div>
+      <div class="card scene"><div class="who">Compliance</div><div class="hit">Closes a case in one query</div><p>A flagged wallet: <b>every dollar it took out, to the cent</b>, the transaction behind each row, the chain it landed on.</p></div>
+      <div class="card scene"><div class="who">Bridge or chain team</div><div class="hit">Knows who wins the exits</div><p>Arbitrum, Ethereum, Base, Solana and 22 more chains, <b>share of every outflow, day by day</b>. $1.49B crossed Circle's bridge in 16 days.</p></div>
+      <div class="card scene"><div class="who">Auditor</div><div class="hit">Signs off on proof, not trust</div><p><b>Checks the operators' signatures and the proof in the browser.</b> Every day ties to the USDC contract's own supply, to the cent.</p></div>
+    </div>
+  </section>
+
+  <section>
+    <h2>What it sells for</h2>
+    <div class="grid2">
+      <div class="card">
+        <table>
+          <tr><td>Preview<small>daily totals, 7 days behind</small></td><td class="p">Free</td></tr>
+          <tr><td>Dashboard<small>live daily totals by chain</small></td><td class="p">$299/mo</td></tr>
+          <tr><td>Pro<small>every transfer, live, full history</small></td><td class="p">$1,499/mo</td></tr>
+          <tr><td>Desk<small>Pro + instant big-exit alerts</small></td><td class="p">$4,999/mo</td></tr>
+          <tr><td>Enterprise<small>resell it, build on it</small></td><td class="p">$15,000+/mo</td></tr>
+        </table>
+      </div>
+      <div class="card rev">
+        <div class="h">Year-one revenue</div>
+        <div class="money">
+          <div><div class="v">$168K</div><div class="s">15 customers</div></div>
+          <div><div class="v">$725K</div><div class="s">42 customers</div></div>
+          <div class="top"><div class="v">$2.07M</div><div class="s">104 customers</div></div>
+        </div>
+        <p class="keep">Paid in USDC. <b class="mint">We keep 90% of every dollar.</b></p>
       </div>
     </div>
-  </div>
+  </section>
 
-  <div class="proof">
-    <div><b>Proven to the cent</b>14 of 14 days match the USDC contract's own books, down to the last unit.</div>
-    <div><b>Two operators, one answer</b>Independent nodes build identical tables, with a proof anyone can check.</div>
-    <div><b>Nothing skipped, ever</b>1.39 million blocks checked one by one. A missing block stops the table, never a guess.</div>
-  </div>
+  <section>
+    <div class="grid2">
+      <div class="card">
+        <h2>How we got the data</h2>
+        <ol class="steps">
+          <li><div><b>Our own Hyperliquid nodes</b><span>The chain, straight from the source. No borrowed endpoint.</span></div></li>
+          <li><div><b>The 77% nobody else sees</b><span>HyperCore pays withdrawals in hidden system transactions. We read them from the node's raw block records.</span></div></li>
+          <li><div><b>1.39 million blocks, zero skipped</b><span>Every block matched to the node's own list before a row is written.</span></div></li>
+          <li><div><b>14 of 14 days, exact to the cent</b><span>Reconciled against the USDC contract's own burns, mints and supply.</span></div></li>
+          <li><div><b>Two operators today, more joining</b><span>Each builds the table its own way. Same table, same proof, every time.</span></div></li>
+        </ol>
+      </div>
+      <div class="card">
+        <h2>How you get it</h2>
+        <ol class="steps">
+          <li><div><b>Start free</b><span>Preview the daily totals before you pay a cent.</span></div></li>
+          <li><div><b>Pick a tier, pay in USDC</b><span>Monthly, from your own wallet on HyperEVM. Enterprise by contract.</span></div></li>
+          <li><div><b>Query it live</b><span>One key, one GraphQL endpoint. Every transfer, filtered your way.</span><code>rpc.blockfront.network/v1/&lt;key&gt;/tx/usdc_outflows/graphql</code></div></li>
+          <li><div><b>Get pinged on big exits</b><span>Desk streams every outflow over your threshold the moment it lands.</span></div></li>
+          <li><div><b>Check it yourself</b><span>Every answer signed. Verify it in your browser, no trust needed.</span></div></li>
+        </ol>
+      </div>
+    </div>
+  </section>
 
-  <div class="how">
-    <div class="box">
-      <h2>How we got the data</h2>
-      <ol class="steps">
-        <li><span><b>Our own Hyperliquid nodes</b>We run the chain ourselves, not a borrowed endpoint. Every block, straight from the source.</span></li>
-        <li><span><b>The records no RPC shows</b>HyperCore pays withdrawals in system transactions that public nodes hide. Our nodes keep the raw block records, and we read every one.</span></li>
-        <li><span><b>Checked block by block</b>Each block is matched against the node's own list of HyperCore transactions before a single row is written. 1.39 million blocks, zero skipped.</span></li>
-        <li><span><b>Reconciled to the cent</b>Every day's totals equal the USDC contract's own burns, mints and supply. 14 of 14 days, exact.</span></li>
-        <li><span><b>Two operators, one answer</b>Two independent nodes build the tables their own way and get the identical result, sealed with a proof of indexing.</span></li>
-      </ol>
+  <section>
+    <div class="proof">
+      <div><div class="big">To the cent</div><p>14 of 14 days match the USDC contract's own books.</p></div>
+      <div><div class="big">2 today, more coming</div><p>Independent operators, identical tables, a proof anyone can check.</p></div>
+      <div><div class="big">Zero skipped</div><p>1.39 million blocks, one by one. A missing block stops the table, never a guess.</p></div>
     </div>
-    <div class="box">
-      <h2>How you get it</h2>
-      <ol class="steps">
-        <li><span><b>Start free</b>The Preview tier: daily totals, seven days behind. See the flows before you pay a cent.</span></li>
-        <li><span><b>Pick a tier, pay in USDC</b>Dashboard, Pro or Desk, monthly, paid in USDC on HyperEVM from your own wallet. Enterprise by contract.</span></li>
-        <li><span><b>Query it live</b>One API key, one GraphQL endpoint: every transfer, every day, every chain, filtered and sorted your way.<br><code>rpc.blockfront.network/v1/&lt;key&gt;/tx/usdc_outflows/graphql</code></span></li>
-        <li><span><b>Get pinged on big exits</b>Desk streams every outflow above your threshold the moment it lands, with the chain it went to.</span></li>
-        <li><span><b>Check it yourself</b>Every answer is signed by the operators that served it. Verify the signatures and the proof in your browser, no trust required.</span></li>
-      </ol>
-    </div>
-  </div>
+  </section>
 
   <div class="foot">
-    <div class="cta">The HYPE is leaving. <em>Now you can see where.</em></div>
+    <div class="cta">The HYPE is leaving. <span class="mint">Now you can see where.</span></div>
     <div class="url">blockfront.network &middot; data store</div>
   </div>
 </div>
