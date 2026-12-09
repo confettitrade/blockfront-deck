@@ -41,6 +41,12 @@
   .proof { margin-top:16px; display:grid; grid-template-columns:repeat(3,1fr); gap:12px; }
   .proof > div { border-left:3px solid var(--mint); padding:4px 0 4px 12px; color:#c9d3df; font-size:14px; }
   .proof b { color:var(--ink); display:block; font-size:16px; }
+  .how { margin-top:16px; display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:16px; }
+  ol.steps { list-style:none; counter-reset:s; display:grid; gap:11px; }
+  ol.steps li { counter-increment:s; display:grid; grid-template-columns:28px 1fr; gap:10px; color:#c9d3df; font-size:14px; }
+  ol.steps li::before { content:counter(s); width:24px; height:24px; border-radius:50%; background:#0f2a22; color:var(--mint); font-weight:800; font-size:13px; display:flex; align-items:center; justify-content:center; }
+  ol.steps b { color:var(--ink); display:block; font-size:15px; }
+  ol.steps code { font-family:ui-monospace, Consolas, monospace; font-size:12px; color:var(--mint); word-break:break-all; }
   .foot { margin-top:26px; display:flex; justify-content:space-between; align-items:center; gap:16px; flex-wrap:wrap; }
   .foot .cta { font-size:clamp(20px,2.6vw,26px); font-weight:800; }
   .foot .cta em { font-style:normal; color:var(--mint); }
@@ -50,7 +56,7 @@
     .stats { grid-template-columns:repeat(2,minmax(0,1fr)); }
     .money .v { font-size:18px; }
     td { font-size:14px; }
-    .row, .proof { grid-template-columns:1fr; }
+    .row, .proof, .how { grid-template-columns:1fr; }
   }
 </style>
 </head>
@@ -100,6 +106,29 @@
     <div><b>Proven to the cent</b>14 of 14 days match the USDC contract's own books, down to the last unit.</div>
     <div><b>Two operators, one answer</b>Independent nodes build identical tables, with a proof anyone can check.</div>
     <div><b>Nothing skipped, ever</b>1.39 million blocks checked one by one. A missing block stops the table, never a guess.</div>
+  </div>
+
+  <div class="how">
+    <div class="box">
+      <h2>How we got the data</h2>
+      <ol class="steps">
+        <li><span><b>Our own Hyperliquid nodes</b>We run the chain ourselves, not a borrowed endpoint. Every block, straight from the source.</span></li>
+        <li><span><b>The records no RPC shows</b>HyperCore pays withdrawals in system transactions that public nodes hide. Our nodes keep the raw block records, and we read every one.</span></li>
+        <li><span><b>Checked block by block</b>Each block is matched against the node's own list of HyperCore transactions before a single row is written. 1.39 million blocks, zero skipped.</span></li>
+        <li><span><b>Reconciled to the cent</b>Every day's totals equal the USDC contract's own burns, mints and supply. 14 of 14 days, exact.</span></li>
+        <li><span><b>Two operators, one answer</b>Two independent nodes build the tables their own way and get the identical result, sealed with a proof of indexing.</span></li>
+      </ol>
+    </div>
+    <div class="box">
+      <h2>How you get it</h2>
+      <ol class="steps">
+        <li><span><b>Start free</b>The Preview tier: daily totals, seven days behind. See the flows before you pay a cent.</span></li>
+        <li><span><b>Pick a tier, pay in USDC</b>Dashboard, Pro or Desk, monthly, paid in USDC on HyperEVM from your own wallet. Enterprise by contract.</span></li>
+        <li><span><b>Query it live</b>One API key, one GraphQL endpoint: every transfer, every day, every chain, filtered and sorted your way.<br><code>rpc.blockfront.network/v1/&lt;key&gt;/tx/usdc_outflows/graphql</code></span></li>
+        <li><span><b>Get pinged on big exits</b>Desk streams every outflow above your threshold the moment it lands, with the chain it went to.</span></li>
+        <li><span><b>Check it yourself</b>Every answer is signed by the operators that served it. Verify the signatures and the proof in your browser, no trust required.</span></li>
+      </ol>
+    </div>
   </div>
 
   <div class="foot">
