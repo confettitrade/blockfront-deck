@@ -89,6 +89,11 @@
     ol.row5 li { grid-template-columns:28px minmax(0,1fr); gap:10px; }
     .money .v { font-size:22px; }
   }
+
+/* In plain words (the owner's own paragraphs, 2026-12-10) */
+.plain p { font-size:17px; line-height:1.55; color:var(--soft); }
+.plain p + p { margin-top:12px; }
+.plain a { color:var(--mint); text-decoration:none; border-bottom:1px solid #1f5c4b; overflow-wrap:anywhere; }
 </style>
 </head>
 <body>
@@ -107,6 +112,14 @@
       <div class="card"><div class="big">$207M</div><div class="lbl">a day, on average</div></div>
       <div class="card"><div class="big">26</div><div class="lbl">chains it flowed out to</div></div>
       <div class="card"><div class="big">$14.2M</div><div class="lbl">the biggest single exit</div></div>
+    </div>
+  </section>
+
+  <section>
+    <h2>In plain words</h2>
+    <div class="card plain">
+      <p>What we sell is data, not just an RPC: a live table of the USDC leaving Hyperliquid, including the 77% paid in system transactions that never emit a log on the official RPC. If you add up the outflows the official RPC's logs show, there's a large gap. That gap is the 77%. You can prove it yourself: add our rows to what the logs show and the total matches Circle's USDC supply on HyperEVM to the cent, every day. And any row can be checked against Hyperliquid's own RPC.</p>
+      <p>This data is massively useful for a lot of data-driven businesses on Hyperliquid. If yours could use the actual USDC outflows on Hyperliquid, the preview is free: <a href="https://rpc.blockfront.network/app/market/usdc_outflows">rpc.blockfront.network/<wbr>app/<wbr>market/<wbr>usdc_outflows</a></p>
     </div>
   </section>
 
