@@ -96,17 +96,26 @@
   <span class="tag">Blockfront data store &middot; USDC Outflows</span>
   <h1>Don't follow the hype.<br><em>Follow the money out.</em></h1>
   <p class="lede">
-    <span>Every USDC leaving Hyperliquid. Live. To the cent.</span>
-    <span class="dim">77% of it moves where no public RPC can see. Our open network of node operators sees all of it.</span>
-    <span class="mint">Nobody else sells this.</span>
+    <span>77% of USDC outflows from Hyperliquid leave no log on its own RPC.</span>
+    <span class="dim">HyperCore pays withdrawals in system transactions, and anything built on those logs misses them. We read the node's own block records, and Circle's USDC supply checks our work every day, to the cent.</span>
+    <span class="mint">Nobody sells the hidden 77%.</span>
   </p>
 
   <section>
     <div class="grid4">
-      <div class="card"><div class="big gold">$3.3B</div><div class="lbl">left Hyperliquid in 16 days</div></div>
-      <div class="card"><div class="big">$200M+</div><div class="lbl">every single day</div></div>
+      <div class="card"><div class="big gold">$3.3B</div><div class="lbl">of USDC outflows in 16 days</div></div>
+      <div class="card"><div class="big">$207M</div><div class="lbl">a day, on average</div></div>
       <div class="card"><div class="big">26</div><div class="lbl">chains it flowed out to</div></div>
       <div class="card"><div class="big">$14.2M</div><div class="lbl">the biggest single exit</div></div>
+    </div>
+  </section>
+
+  <section>
+    <h2>Don't trust us. Check us.</h2>
+    <div class="grid3">
+      <div class="card scene"><div class="who">Circle's own books</div><div class="hit">To the cent, 14 days out of 14</div><p>USDC's supply on HyperEVM is public: anyone can read it from any RPC. The visible logs don't balance it. <b>Add our hidden rows and it balances to the cent, every day.</b> Circle's contract confirms us, not our own signature.</p></div>
+      <div class="card scene"><div class="who">The $21 that never moved</div><div class="hit">We don't count money that never moved</div><p>In block 53,007,776 Hyperliquid listed a $21.00 withdrawal that the EVM never ran. <b>Its own RPC still lists it. Our table doesn't.</b></p></div>
+      <div class="card scene"><div class="who">Executed, or only listed</div><div class="hit">What only the block records know</div><p>Hyperliquid's RPC lists every hidden withdrawal, so any firm can check our rows block by block. <b>It can't say which ones actually ran.</b> The node's own block records can, and that's where we read every row.</p></div>
     </div>
   </section>
 
@@ -118,7 +127,7 @@
       <div class="card scene"><div class="who">Fund</div><div class="hit">Tracks the biggest movers</div><p>Who pulled the most this week, and where did it go? <b>Top twenty withdrawers, ranked</b>, each with its chain. Smart money, one query.</p></div>
       <div class="card scene"><div class="who">Compliance</div><div class="hit">Closes a case in one query</div><p>A flagged wallet: <b>every dollar it took out, to the cent</b>, the transaction behind each row, the chain it landed on.</p></div>
       <div class="card scene"><div class="who">Bridge or chain team</div><div class="hit">Knows who wins the exits</div><p>Arbitrum, Ethereum, Base, Solana and 22 more chains, <b>share of every outflow, day by day</b>. $1.49B crossed Circle's bridge in 16 days.</p></div>
-      <div class="card scene"><div class="who">Auditor</div><div class="hit">Signs off on proof, not trust</div><p><b>Checks the node operators' signatures and the proof in the browser.</b> Every day ties to the USDC contract's own supply, to the cent.</p></div>
+      <div class="card scene"><div class="who">Auditor</div><div class="hit">Signs off on proof, not trust</div><p><b>Ties every day to Circle's USDC supply, to the cent</b>, and checks any row against Hyperliquid's own RPC. Every answer comes signed.</p></div>
     </div>
   </section>
 
@@ -137,10 +146,11 @@
       <div class="card rev">
         <div class="h">Year-one revenue</div>
         <div class="money">
-          <div><div class="v">$168K</div><div class="s">15 customers</div></div>
-          <div><div class="v">$725K</div><div class="s">42 customers</div></div>
-          <div class="top"><div class="v">$2.07M</div><div class="s">104 customers</div></div>
+          <div class="top"><div class="v">$363K</div><div class="s">base, 42 customers</div></div>
+          <div><div class="v">$84K</div><div class="s">low, 15 customers</div></div>
+          <div><div class="v">$1.04M</div><div class="s">high, 104 customers</div></div>
         </div>
+        <p class="keep">Base case: 25 Dashboard, 12 Pro, 4 Desk, 1 Enterprise.</p>
         <p class="keep">Paid in USDC. <b class="mint">We keep 90% of every dollar.</b></p>
       </div>
     </div>
@@ -150,7 +160,7 @@
     <div class="card cycle">
       <h2>How we got the data</h2>
       <div class="h">One loop. Every block. It never stops.</div>
-<svg class="wide" viewBox="0 0 800 560" role="img" aria-label="The data cycle: money moves on Hyperliquid, our nodes read every block, the table is built, every node operator on the open Blockfront network must build the same table, with a proof, it is checked against the USDC contract, it is delivered live, and the loop starts again with the next block.">
+<svg class="wide" viewBox="0 0 800 560" role="img" aria-label="The data cycle: money moves on Hyperliquid, our nodes read every block, the table is built, every node that serves it must build the same table, with a proof, it is checked against the USDC contract, it is delivered live, and the loop starts again with the next block.">
 <defs><filter id="glowA" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation="5"/></filter></defs>
 <circle class="ring" cx="400" cy="280" r="170"/>
 <circle class="glow" cx="400" cy="280" r="170" pathLength="1000" filter="url(#glowA)"/>
@@ -168,7 +178,7 @@
 <g class="node"><circle cx="547.2" cy="365.0" r="34"/><g transform="translate(531.6 349.4) scale(1.3)"><path class="ico" d="M4 5h16v14H4zM4 10h16M4 15h16M10 5v14"/></g></g>
 <text x="597.2" y="359.0" text-anchor="start"><tspan class="n">3</tspan><tspan class="t" dx="6">The table is built</tspan><tspan class="s" x="597.2" dy="21">every dollar out, to the cent</tspan></text>
 <g class="node"><circle cx="400.0" cy="450.0" r="34"/><g transform="translate(384.4 434.4) scale(1.3)"><path class="ico" d="M3 6h7v12H3zM14 6h7v12h-7zM10.5 10.5h3M10.5 13.5h3"/></g></g>
-<text x="400.0" y="514.0" text-anchor="middle"><tspan class="n">4</tspan><tspan class="t" dx="6">Node operators match</tspan><tspan class="s" x="400.0" dy="21">open network: 2 today, more joining</tspan></text>
+<text x="400.0" y="514.0" text-anchor="middle"><tspan class="n">4</tspan><tspan class="t" dx="6">Every node must match</tspan><tspan class="s" x="400.0" dy="21">ours today, outside operators next</tspan></text>
 <g class="node"><circle cx="252.8" cy="365.0" r="34"/><g transform="translate(237.2 349.4) scale(1.3)"><path class="ico" d="M12 3l7 3v6c0 4.5-3 7.5-7 9-4-1.5-7-4.5-7-9V6zM8.5 12l2.5 2.5 4.5-5"/></g></g>
 <text x="202.8" y="359.0" text-anchor="end"><tspan class="n">5</tspan><tspan class="t" dx="6">Checked against USDC</tspan><tspan class="s" x="202.8" dy="21">the contract's own books</tspan></text>
 <g class="node"><circle cx="252.8" cy="195.0" r="34"/><g transform="translate(237.2 179.4) scale(1.3)"><path class="ico" d="M12 15v5M8.5 11.5a5 5 0 0 1 7 0M5.5 8.5a9 9 0 0 1 13 0M12 14.5h.01"/></g></g>
@@ -194,7 +204,7 @@
 <g class="node"><circle cx="62" cy="288" r="26"/><g transform="translate(46.4 272.4) scale(1.3)"><path class="ico" d="M4 5h16v14H4zM4 10h16M4 15h16M10 5v14"/></g></g>
 <text x="104" y="285"><tspan class="n">3</tspan><tspan class="t" dx="6">The table is built</tspan><tspan class="s" x="104" dy="21">every dollar out, to the cent</tspan></text>
 <g class="node"><circle cx="62" cy="406" r="26"/><g transform="translate(46.4 390.4) scale(1.3)"><path class="ico" d="M3 6h7v12H3zM14 6h7v12h-7zM10.5 10.5h3M10.5 13.5h3"/></g></g>
-<text x="104" y="403"><tspan class="n">4</tspan><tspan class="t" dx="6">Node operators match</tspan><tspan class="s" x="104" dy="21">open network: 2 today, more joining</tspan></text>
+<text x="104" y="403"><tspan class="n">4</tspan><tspan class="t" dx="6">Every node must match</tspan><tspan class="s" x="104" dy="21">ours today, outside operators next</tspan></text>
 <g class="node"><circle cx="62" cy="524" r="26"/><g transform="translate(46.4 508.4) scale(1.3)"><path class="ico" d="M12 3l7 3v6c0 4.5-3 7.5-7 9-4-1.5-7-4.5-7-9V6zM8.5 12l2.5 2.5 4.5-5"/></g></g>
 <text x="104" y="521"><tspan class="n">5</tspan><tspan class="t" dx="6">Checked against USDC</tspan><tspan class="s" x="104" dy="21">the contract's own books</tspan></text>
 <g class="node"><circle cx="62" cy="642" r="26"/><g transform="translate(46.4 626.4) scale(1.3)"><path class="ico" d="M12 15v5M8.5 11.5a5 5 0 0 1 7 0M5.5 8.5a9 9 0 0 1 13 0M12 14.5h.01"/></g></g>
@@ -212,16 +222,16 @@
         <li><div><b>Pick a tier, pay in USDC</b><span>Monthly, from your own wallet on HyperEVM. Enterprise by contract.</span></div></li>
         <li><div><b>Query it live</b><span>One key, one GraphQL endpoint. Every transfer, your way.</span><code>rpc.blockfront.network/v1/&lt;key&gt;/tx/usdc_outflows/graphql</code></div></li>
         <li><div><b>Get pinged on big exits</b><span>Desk streams every outflow over your threshold the moment it lands.</span></div></li>
-        <li><div><b>Check it yourself</b><span>Every answer signed by the node operators that served it. Verify it in your browser, no trust needed.</span></div></li>
+        <li><div><b>Check it yourself</b><span>Tie any day to Circle's USDC supply, match any block against Hyperliquid's own RPC, and check each answer's signature in your browser.</span></div></li>
       </ol>
     </div>
   </section>
 
   <section>
     <div class="proof">
-      <div><div class="big">To the cent</div><p>14 of 14 days match the USDC contract's own books.</p></div>
-      <div><div class="big">2 today, more joining</div><p>Independent node operators on the open Blockfront network. Each builds the table on its own: identical tables, a proof anyone can check.</p></div>
-      <div><div class="big">Zero skipped</div><p>1.39 million blocks, one by one. A missing block stops the table, never a guess.</p></div>
+      <div><div class="big">Already live</div><p>Every block since 51,900,000 is in, and the table follows the chain a second or two behind.</p></div>
+      <div><div class="big">Open to operators</div><p>Built on Blockfront's own Tokyo nodes today. Outside operators are joining, and each one rebuilds the same table on its own.</p></div>
+      <div><div class="big">Zero skipped</div><p>1.6 million blocks, one by one. A missing block stops the table, never a guess.</p></div>
     </div>
   </section>
 
